@@ -1,0 +1,15 @@
+# Ambientes Virtuais
+venv/
+env/
+.env
+
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch / Hugging Face (Se o modelo for baixado localmente)
+*.pt
+*.bin
+*.safetensors
+huggingface/
