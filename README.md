@@ -42,10 +42,10 @@ NEO4J_USER=neo4j
 NEO4J_PASS=sua_senha
 
 # Modo de IA — veja opções abaixo
-AI_PROVIDER=fallback
+AI_PROVIDER=local
 HF_TOKEN=
 HF_MODEL=mistralai/Mistral-7B-Instruct-v0.2
-LOCAL_MODEL=TinyLlama/TinyLlama-1.1B-Chat-v1.0
+LOCAL_MODEL=Qwen/Qwen2.5-0.5B-Instruct
 ```
 
 ---
@@ -78,22 +78,22 @@ HF_MODEL=mistralai/Mistral-7B-Instruct-v0.2
 
 ### Modo C — `local` (IA rodando na sua máquina)
 
-Carrega o modelo com `transformers` + `torch`. O modelo é baixado automaticamente na primeira vez.
+Carrega o modelo com `transformers` + `torch`. Este é o modo que integra ao backend o Qwen usado no `modelo.py`; o modelo é baixado automaticamente na primeira vez.
 
 ```ini
 AI_PROVIDER=local
-HF_TOKEN=hf_xxxxxxxxxxxxxxx   # necessário para baixar modelos privados/gated
+HF_TOKEN=                 # opcional; use apenas para modelos privados/gated
 
 # Modelos recomendados por hardware:
 # Sem GPU (CPU only, lento mas funciona):
-LOCAL_MODEL=TinyLlama/TinyLlama-1.1B-Chat-v1.0
+LOCAL_MODEL=Qwen/Qwen2.5-0.5B-Instruct
 
 # Com GPU (8GB+ VRAM, rápido):
 LOCAL_MODEL=mistralai/Mistral-7B-Instruct-v0.2
 ```
 
 > [!IMPORTANT]
-> O modelo é baixado para `~/.cache/huggingface` na primeira execução. TinyLlama ocupa ~700MB, Mistral-7B ocupa ~14GB.
+> O modelo é baixado para `~/.cache/huggingface` na primeira execução. Qwen 0.5B é a opção leve; Mistral-7B ocupa bem mais espaço e RAM/VRAM.
 
 ---
 

@@ -39,7 +39,7 @@ def connect():
     password = os.getenv("NEO4J_PASS", "password")
     _driver = GraphDatabase.driver(uri, auth=(user, password))
     _driver.verify_connectivity()
-    print(f"✅ Neo4j conectado em {uri}")
+    print(f"[OK] Neo4j conectado em {uri}")
 
 
 def disconnect():
@@ -47,7 +47,7 @@ def disconnect():
     if _driver:
         _driver.close()
         _driver = None
-        print("🔌 Neo4j desconectado.")
+        print("[OK] Neo4j desconectado.")
 
 
 # ---------------------------------------------------------------------------

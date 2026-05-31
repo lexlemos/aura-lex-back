@@ -32,8 +32,11 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        # Permite abrir o frontend-test.html direto do sistema de arquivos
+        "null",
+        "*",
     ],
-    allow_credentials=True,
+    allow_credentials=False,  # credentials=False é obrigatório com allow_origins=["*"]
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraLex — API Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0a0d14;
+      --surface:   #111520;
+      --surface2:  #161b2c;
+      --border:    #1e2740;
+      --accent:    #6c8dfa;
+      --accent2:   #a78bfa;
+      --green:     #34d399;
+      --red:       #f87171;
+      --yellow:    #fbbf24;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --radius:    12px;
+      --mono:      'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #0d1526 0%, #151f3a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .base-url-row {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .base-url-row label { font-size: 12px; color: var(--muted); }
+
+    .base-url-row input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 13px;
+      width: 240px;
+    }
+
+    .status-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: background .3s;
+    }
+    .status-dot.online  { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .status-dot.offline { background: var(--red);   box-shadow: 0 0 8px var(--red); }
+
+    /* ── LAYOUT ── */
+    .container {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 81px);
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 8px 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: all .18s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-item:hover { background: var(--surface2); color: var(--text); }
+    .nav-item.active { background: rgba(108,141,250,.15); color: var(--accent); }
+
+    .method-badge {
+      font-size: 9px;
+      font-weight: 700;
+      font-family: var(--mono);
+      padding: 2px 5px;
+      border-radius: 4px;
+      min-width: 36px;
+      text-align: center;
+    }
+    .GET    { background: rgba(52,211,153,.15); color: var(--green); }
+    .POST   { background: rgba(108,141,250,.15); color: var(--accent); }
+    .DELETE { background: rgba(248,113,113,.15); color: var(--red); }
+
+    /* ── MAIN PANEL ── */
+    main {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── SECTION PANEL ── */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: var(--surface2);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-header h2 { font-size: 14px; font-weight: 600; }
+    .panel-header span.route {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-body { padding: 20px; }
+
+    /* ── FORM ── */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color .18s;
+    }
+    input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 72px; font-family: var(--mono); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all .18s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
+
+    .btn-danger {
+      background: rgba(248,113,113,.15);
+      border: 1px solid rgba(248,113,113,.3);
+      color: var(--red);
+    }
+    .btn-danger:hover { background: rgba(248,113,113,.25); }
+
+    .btn-ghost {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--border); }
+
+    /* ── RESPONSE ── */
+    .response-area {
+      margin-top: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .response-header {
+      padding: 8px 14px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status-tag {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .s2xx { background: rgba(52,211,153,.15); color: var(--green); }
+    .s4xx { background: rgba(251,191,36,.15);  color: var(--yellow); }
+    .s5xx { background: rgba(248,113,113,.15); color: var(--red); }
+
+    pre {
+      background: var(--bg);
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    /* ── CASE LIST ── */
+    .case-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+    .case-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      animation: slideIn .2s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .case-id {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .case-title { font-size: 14px; font-weight: 500; }
+
+    .case-actions { display: flex; gap: 8px; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    /* ── HEALTH BADGE ── */
+    .health-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .health-banner.ok { border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.05); }
+    .health-banner.err { border-color: rgba(248,113,113,.4); background: rgba(248,113,113,.05); }
+
+    /* ── TABS ── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── SPINNER ── */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.2);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading { opacity: .6; pointer-events: none; }
+
+    /* ── NODE TREE ── */
+    .node-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .node-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--bg);
+    }
+
+    .node-card.decision { border-left: 3px solid var(--accent); }
+    .node-card.result   { border-left: 3px solid var(--green); }
+
+    .node-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .node-card p  { font-size: 12px; color: var(--muted); }
+
+    .divider { height: 1px; background: var(--border); margin: 8px 0; }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--surface); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────── -->
+<header>
+  <div class="logo">⚖️</div>
+  <div>
+    <h1>AuraLex API Tester</h1>
+    <p>Aura Lex AI Engine — teste interativo dos endpoints</p>
+  </div>
+  <div class="base-url-row">
+    <label>Base URL</label>
+    <input id="baseUrl" type="text" value="http://localhost:8000" />
+    <div class="status-dot" id="statusDot" title="Status da API"></div>
+    <button class="btn btn-ghost btn-sm" onclick="checkHealth()">Ping</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ── SIDEBAR ──────────────────────────────────────── -->
+  <aside>
+    <div class="nav-label">Utilitário</div>
+    <button class="nav-item active" id="nav-health" onclick="showSection('health')">
+      <span class="method-badge GET">GET</span> Health Check
+    </button>
+
+    <div class="nav-label">Cases</div>
+    <button class="nav-item" id="nav-list" onclick="showSection('list')">
+      <span class="method-badge GET">GET</span> Listar Casos
+    </button>
+    <button class="nav-item" id="nav-get" onclick="showSection('get')">
+      <span class="method-badge GET">GET</span> Buscar Caso
+    </button>
+    <button class="nav-item" id="nav-create" onclick="showSection('create')">
+      <span class="method-badge POST">POST</span> Criar Caso
+    </button>
+    <button class="nav-item" id="nav-delete" onclick="showSection('delete')">
+      <span class="method-badge DELETE">DEL</span> Deletar Caso
+    </button>
+
+    <div class="nav-label">Análise IA</div>
+    <button class="nav-item" id="nav-analyze" onclick="showSection('analyze')">
+      <span class="method-badge POST">POST</span> Analisar Prompt
+    </button>
+  </aside>
+
+  <!-- ── MAIN ─────────────────────────────────────────── -->
+  <main>
+
+    <!-- HEALTH CHECK -->
+    <div class="section active" id="section-health">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="method-badge GET">GET</span>
+          <h2>Health Check</h2>
+          <span class="route">/health</span>
+        </div>
+        <div class="panel-body">
+          <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">
+            Verifica se a API está online e respondendo corretamente.
+          </p>
+          <button class="btn btn-primary" onclick="checkHealth()">
+            <span>▶ Executar</span>
+          </button>
+          <div id="health-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIST CASES -->
+    <div class="section" id="section-list">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="method-badge GET">GET</span>
+          <h2>Listar Casos</h2>
+          <span class="route">/cases</span>
+        </div>
+        <div class="panel-body">
+          <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">
+            Retorna todos os casos cadastrados no banco Neo4j.
+          </p>
+          <button class="btn btn-primary" onclick="listCases()">
+            <span>▶ Executar</span>
+          </button>
+          <div id="list-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GET CASE -->
+    <div class="section" id="section-get">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="method-badge GET">GET</span>
+          <h2>Buscar Caso por ID</h2>
+          <span class="route">/cases/{case_id}</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label>Case ID</label>
+            <input type="text" id="get-case-id" placeholder="ex: case-abc123def456" />
+          </div>
+          <button class="btn btn-primary" onclick="getCase()">
+            <span>▶ Executar</span>
+          </button>
+          <div id="get-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE CASE -->
+    <div class="section" id="section-create">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="method-badge POST">POST</span>
+          <h2>Criar Caso</h2>
+          <span class="route">/cases</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label>Título do Caso</label>
+            <input type="text" id="create-title" placeholder="ex: Ação de Indenização por Danos Morais" />
+          </div>
+          <button class="btn btn-primary" onclick="createCase()">
+            <span>▶ Criar Caso</span>
+          </button>
+          <div id="create-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE CASE -->
+    <div class="section" id="section-delete">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="method-badge DELETE">DELETE</span>
+          <h2>Deletar Caso</h2>
+          <span class="route">/cases/{case_id}</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label>Case ID</label>
+            <input type="text" id="delete-case-id" placeholder="ex: case-abc123def456" />
+          </div>
+          <button class="btn btn-danger" onclick="deleteCase()">
+            <span>🗑 Deletar</span>
+          </button>
+          <div id="delete-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANALYZE -->
+    <div class="section" id="section-analyze">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="method-badge POST">POST</span>
+          <h2>Analisar Prompt com IA</h2>
+          <span class="route">/cases/{case_id}/analyze</span>
+        </div>
+        <div class="panel-body">
+          <div class="form-group">
+            <label>Case ID</label>
+            <input type="text" id="analyze-case-id" placeholder="ex: case-abc123def456" />
+          </div>
+          <div class="form-group">
+            <label>Parent Node ID</label>
+            <input type="text" id="analyze-parent-id" placeholder="ex: node-root-abc123" />
+          </div>
+          <div class="form-group">
+            <label>Prompt Jurídico</label>
+            <textarea id="analyze-prompt" rows="4" placeholder="Descreva a hipótese jurídica a ser analisada pela IA..."></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="analyzeCase()">
+            <span>🤖 Analisar com IA</span>
+          </button>
+          <div id="analyze-result"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // ── Helpers ────────────────────────────────────────────────────────────────
+
+  function base() {
+    return document.getElementById('baseUrl').value.replace(/\/$/, '');
+  }
+
+  function showSection(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    document.getElementById('nav-' + name).classList.add('active');
+  }
+
+  function renderResponse(containerId, status, data, elapsed) {
+    const cls = status >= 500 ? 's5xx' : status >= 400 ? 's4xx' : 's2xx';
+    const icon = status >= 400 ? '⚠' : '✓';
+    const html = `
+      <div class="response-area">
+        <div class="response-header">
+          <span>${icon} Resposta — ${elapsed}ms</span>
+          <span class="status-tag ${cls}">HTTP ${status}</span>
+        </div>
+        <pre>${JSON.stringify(data, null, 2)}</pre>
+      </div>`;
+    document.getElementById(containerId).innerHTML = html;
+  }
+
+  function setLoading(btn, loading) {
+    if (loading) {
+      btn._original = btn.innerHTML;
+      btn.innerHTML = '<span class="spinner"></span> Aguardando...';
+      btn.classList.add('loading');
+    } else {
+      btn.innerHTML = btn._original;
+      btn.classList.remove('loading');
+    }
+  }
+
+  async function apiFetch(method, path, body = null) {
+    const opts = {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+    };
+    if (body) opts.body = JSON.stringify(body);
+    const t0 = Date.now();
+    const res = await fetch(base() + path, opts);
+    const elapsed = Date.now() - t0;
+    let data;
+    try { data = await res.json(); } catch { data = { raw: await res.text() }; }
+    return { status: res.status, data, elapsed };
+  }
+
+  // ── Health Check ───────────────────────────────────────────────────────────
+
+  async function checkHealth() {
+    const btn = event.currentTarget;
+    setLoading(btn, true);
+    const dot = document.getElementById('statusDot');
+    try {
+      const { status, data, elapsed } = await apiFetch('GET', '/health');
+      dot.className = 'status-dot ' + (status === 200 ? 'online' : 'offline');
+      const banner = `
+        <div class="health-banner ${status === 200 ? 'ok' : 'err'}" style="margin-top:16px">
+          <span style="font-size:22px">${status === 200 ? '✅' : '❌'}</span>
+          <div>
+            <div style="font-weight:600">${data.message || 'Resposta recebida'}</div>
+            <div style="font-size:12px;color:var(--muted);">Status: ${status} · ${elapsed}ms</div>
+          </div>
+        </div>`;
+      document.getElementById('health-result').innerHTML = banner;
+    } catch (e) {
+      dot.className = 'status-dot offline';
+      document.getElementById('health-result').innerHTML = `
+        <div class="health-banner err" style="margin-top:16px">
+          <span style="font-size:22px">❌</span>
+          <div>
+            <div style="font-weight:600">API não acessível</div>
+            <div style="font-size:12px;color:var(--muted);">${e.message}</div>
+          </div>
+        </div>`;
+    }
+    setLoading(btn, false);
+  }
+
+  // ── List Cases ─────────────────────────────────────────────────────────────
+
+  async function listCases() {
+    const btn = event.currentTarget;
+    setLoading(btn, true);
+    try {
+      const { status, data, elapsed } = await apiFetch('GET', '/cases');
+      let extra = '';
+      if (Array.isArray(data) && data.length > 0) {
+        extra = `<div class="case-list">` + data.map(c => `
+          <div class="case-card">
+            <div>
+              <div class="case-title">${c.title}</div>
+              <div class="case-id">${c.id} · ${c.nodes?.length ?? 0} nós · ${c.edges?.length ?? 0} arestas</div>
+            </div>
+            <div class="case-actions">
+              <button class="btn btn-ghost btn-sm" onclick="fillAndGo('get','${c.id}')">Ver</button>
+              <button class="btn btn-danger btn-sm" onclick="fillAndGo('delete','${c.id}')">Del</button>
+            </div>
+          </div>`).join('') + `</div>`;
+      } else if (Array.isArray(data) && data.length === 0) {
+        extra = `<p style="margin-top:14px;color:var(--muted);font-size:13px;">Nenhum caso encontrado.</p>`;
+      }
+      renderResponse('list-result', status, data, elapsed);
+      document.getElementById('list-result').innerHTML += extra;
+    } catch (e) {
+      document.getElementById('list-result').innerHTML = `<p style="color:var(--red);margin-top:10px">Erro: ${e.message}</p>`;
+    }
+    setLoading(btn, false);
+  }
+
+  function fillAndGo(section, caseId) {
+    if (section === 'get') {
+      document.getElementById('get-case-id').value = caseId;
+    } else if (section === 'delete') {
+      document.getElementById('delete-case-id').value = caseId;
+    }
+    showSection(section);
+  }
+
+  // ── Get Case ───────────────────────────────────────────────────────────────
+
+  async function getCase() {
+    const btn = event.currentTarget;
+    const id  = document.getElementById('get-case-id').value.trim();
+    if (!id) return alert('Informe o Case ID');
+    setLoading(btn, true);
+    try {
+      const { status, data, elapsed } = await apiFetch('GET', `/cases/${id}`);
+      renderResponse('get-result', status, data, elapsed);
+
+      if (status === 200 && data.nodes) {
+        let tree = `<div class="node-tree">`;
+        data.nodes.forEach(n => {
+          tree += `
+            <div class="node-card ${n.type}">
+              <h4>${n.title} <span style="font-size:10px;color:var(--muted);">[${n.type}]</span></h4>
+              <p>${n.description}</p>
+              ${n.references?.length ? `<div class="divider"></div><p style="font-size:11px;">📎 ${n.references.map(r=>r.title).join(' · ')}</p>` : ''}
+              <p style="font-size:10px;color:var(--muted);margin-top:4px">${n.id}</p>
+            </div>`;
+        });
+        tree += `</div>`;
+        // Pre-fill analyze form
+        if (data.nodes.length > 0) {
+          document.getElementById('analyze-case-id').value = id;
+          document.getElementById('analyze-parent-id').value = data.nodes[0].id;
+        }
+        document.getElementById('get-result').innerHTML += tree;
+      }
+    } catch (e) {
+      document.getElementById('get-result').innerHTML = `<p style="color:var(--red);margin-top:10px">Erro: ${e.message}</p>`;
+    }
+    setLoading(btn, false);
+  }
+
+  // ── Create Case ────────────────────────────────────────────────────────────
+
+  async function createCase() {
+    const btn   = event.currentTarget;
+    const title = document.getElementById('create-title').value.trim();
+    if (!title) return alert('Informe o título do caso');
+    setLoading(btn, true);
+    try {
+      const { status, data, elapsed } = await apiFetch('POST', '/cases', { title });
+      renderResponse('create-result', status, data, elapsed);
+      if (status === 201 && data.id) {
+        document.getElementById('create-result').innerHTML += `
+          <div style="margin-top:12px;padding:12px 16px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);border-radius:8px;">
+            <div style="color:var(--green);font-weight:600;margin-bottom:4px;">✅ Caso criado com sucesso!</div>
+            <div style="font-family:var(--mono);font-size:12px;color:var(--muted);">ID: ${data.id}</div>
+            <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="fillAndGo('analyze','${data.id}')">→ Analisar este caso</button>
+          </div>`;
+        // pré-preenche
+        document.getElementById('analyze-case-id').value = data.id;
+        if (data.nodes?.length > 0) {
+          document.getElementById('analyze-parent-id').value = data.nodes[0].id;
+        }
+      }
+    } catch (e) {
+      document.getElementById('create-result').innerHTML = `<p style="color:var(--red);margin-top:10px">Erro: ${e.message}</p>`;
+    }
+    setLoading(btn, false);
+  }
+
+  // ── Delete Case ────────────────────────────────────────────────────────────
+
+  async function deleteCase() {
+    const btn = event.currentTarget;
+    const id  = document.getElementById('delete-case-id').value.trim();
+    if (!id) return alert('Informe o Case ID');
+    if (!confirm(`Confirma exclusão do caso "${id}"?`)) return;
+    setLoading(btn, true);
+    try {
+      const { status, data, elapsed } = await apiFetch('DELETE', `/cases/${id}`);
+      renderResponse('delete-result', status, data, elapsed);
+    } catch (e) {
+      document.getElementById('delete-result').innerHTML = `<p style="color:var(--red);margin-top:10px">Erro: ${e.message}</p>`;
+    }
+    setLoading(btn, false);
+  }
+
+  // ── Analyze ────────────────────────────────────────────────────────────────
+
+  async function analyzeCase() {
+    const btn      = event.currentTarget;
+    const caseId   = document.getElementById('analyze-case-id').value.trim();
+    const parentId = document.getElementById('analyze-parent-id').value.trim();
+    const prompt   = document.getElementById('analyze-prompt').value.trim();
+    if (!caseId || !parentId || !prompt) return alert('Preencha todos os campos');
+    setLoading(btn, true);
+    try {
+      const { status, data, elapsed } = await apiFetch('POST', `/cases/${caseId}/analyze`, {
+        prompt,
+        parent_node_id: parentId,
+      });
+      renderResponse('analyze-result', status, data, elapsed);
+      if (status === 200 && data.node) {
+        document.getElementById('analyze-result').innerHTML += `
+          <div style="margin-top:12px;">
+            <div class="node-card ${data.node.type}">
+              <h4>🤖 Novo nó gerado: ${data.node.title}</h4>
+              <p>${data.node.description}</p>
+              <div class="divider"></div>
+              <p style="font-size:11px;">Aresta: <strong>${data.edge.label}</strong> (${data.edge.source} → ${data.edge.target})</p>
+            </div>
+          </div>`;
+        // atualiza parent para encadeamento
+        document.getElementById('analyze-parent-id').value = data.node.id;
+      }
+    } catch (e) {
+      document.getElementById('analyze-result').innerHTML = `<p style="color:var(--red);margin-top:10px">Erro: ${e.message}</p>`;
+    }
+    setLoading(btn, false);
+  }
+
+  // ── Auto-ping on load ──────────────────────────────────────────────────────
+  window.addEventListener('load', () => {
+    setTimeout(checkHealth, 600);
+  });
+</script>
+</body>
+</html>

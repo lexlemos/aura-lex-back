@@ -9,7 +9,7 @@ Endpoints:
 
 import uuid
 from fastapi import APIRouter, HTTPException
-from app.schemas import AnalyzeRequest, AnalyzeResponse, Relationship
+from app.schemas import AnalyzeRequest, AnalyzeResponse, CaseItem, DecisionNode, Relationship
 from app.services import neo4j_client, ai_pipeline
 
 router = APIRouter(prefix="/cases", tags=["analyze"])
@@ -40,8 +40,12 @@ async def analyze_case(case_id: str, body: AnalyzeRequest):
             detail=f"Nó pai '{body.parent_node_id}' não encontrado no caso '{case_id}'.",
         )
 
-    # Analisar o prompt com IA
-    new_node = await ai_pipeline.analyze_legal_prompt(body.prompt)
+    # Analisar o prompt com IA usando o contexto do caso/grafo atual
+    case_context = _build_case_context(case, body.parent_node_id)
+    new_node = await ai_pipeline.analyze_legal_prompt(
+        body.prompt,
+        context=case_context,
+    )
 
     # Determinar label da aresta (SIM/NÃO) com base no prompt
     lower_prompt = body.prompt.lower()
@@ -63,3 +67,45 @@ async def analyze_case(case_id: str, body: AnalyzeRequest):
     neo4j_client.add_node_to_case(case_id, new_node, new_edge)
 
     return AnalyzeResponse(node=new_node, edge=new_edge)
+
+
+def _build_case_context(case: CaseItem, parent_node_id: str) -> str:
+    parent_node = next(
+        (node for node in case.nodes if node.id == parent_node_id),
+        None,
+    )
+    if parent_node is None:
+        return f"Caso: {case.title}"
+
+    lines = [
+        f"Caso: {case.title}",
+        _format_node_context("Nó pai selecionado", parent_node),
+    ]
+
+    child_ids = {
+        edge.target
+        for edge in case.edges
+        if edge.source == parent_node_id
+    }
+    children = [node for node in case.nodes if node.id in child_ids]
+    if children:
+        lines.append("Nós filhos já existentes:")
+        lines.extend(_format_node_context("-", child) for child in children[:5])
+
+    return "\n".join(lines)
+
+
+def _format_node_context(prefix: str, node: DecisionNode) -> str:
+    lines = [
+        f"{prefix}: {node.title} ({node.type})",
+        f"Descrição: {node.description}",
+    ]
+
+    if node.references:
+        references = []
+        for ref in node.references[:3]:
+            url = f" - {ref.url}" if ref.url else ""
+            references.append(f"{ref.type}: {ref.title}{url}")
+        lines.append("Referências: " + "; ".join(references))
+
+    return "\n".join(lines)
