@@ -54,46 +54,71 @@ def disconnect():
 # Helpers internos
 # ---------------------------------------------------------------------------
 
+def _to_dict(value):
+    if value is None:
+        return {}
+    if isinstance(value, dict):
+        return value
+    if hasattr(value, "items"):
+        return dict(value.items())
+    try:
+        return dict(value)
+    except Exception:
+        return {}
+
+
 def _record_to_case(case_record, nodes_records, edges_records) -> CaseItem:
     """Converte registros brutos do Neo4j em um CaseItem."""
+    case_record = _to_dict(case_record)
+
     nodes: list[DecisionNode] = []
     for row in nodes_records:
-        n = row["n"]
-        refs_raw = row.get("refs", []) or []
-        references = [
-            ReferenceItem(
-                id=r["id"],
-                type=r["type"],
-                title=r["title"],
-                url=r.get("url"),
+        row = _to_dict(row)
+        n = _to_dict(row.get("n"))
+
+        # collect(ref) pode incluir None quando o OPTIONAL MATCH não encontra
+        # referências — filtramos aqui antes de iterar
+        refs_raw = [r for r in (row.get("refs") or []) if r is not None]
+        references = []
+        for r in refs_raw:
+            ref = _to_dict(r)
+            references.append(
+                ReferenceItem(
+                    id=ref.get("id", ""),
+                    type=ref.get("type", "doctrine"),
+                    title=ref.get("title", ""),
+                    url=ref.get("url"),
+                )
             )
-            for r in refs_raw
-        ]
+
         nodes.append(
             DecisionNode(
-                id=n["id"],
-                type=n["type"],
-                title=n["title"],
-                description=n["description"],
+                id=n.get("id", ""),
+                type=n.get("type", "decision"),
+                title=n.get("title", ""),
+                description=n.get("description", ""),
                 references=references,
             )
         )
 
+
     edges: list[Relationship] = []
     for row in edges_records:
-        r = row["r"]
+        row = _to_dict(row)
         edges.append(
             Relationship(
-                id=r["id"],
-                source=row["source_id"],
-                target=row["target_id"],
-                label=r["label"],
+                # A propriedade é "edge_id" no Neo4j para evitar conflito
+                # com o ID interno do elemento (element_id)
+                id=row.get("edge_id", ""),
+                source=row.get("source_id", ""),
+                target=row.get("target_id", ""),
+                label=row.get("edge_label", "SIM"),
             )
         )
 
     return CaseItem(
-        id=case_record["id"],
-        title=case_record["title"],
+        id=case_record.get("id", ""),
+        title=case_record.get("title", ""),
         nodes=nodes,
         edges=edges,
     )
@@ -127,7 +152,8 @@ def get_all_cases() -> list[CaseItem]:
                 """
                 MATCH (c:Case {id: $case_id})-[:HAS_NODE]->(src:LexNode)
                 MATCH (src)-[r:LEADS_TO]->(tgt:LexNode)
-                RETURN r, src.id AS source_id, tgt.id AS target_id
+                RETURN r.edge_id AS edge_id, r.label AS edge_label,
+                       src.id AS source_id, tgt.id AS target_id
                 """,
                 case_id=case_id,
             ).data()
@@ -161,7 +187,8 @@ def get_case_by_id(case_id: str) -> CaseItem | None:
             """
             MATCH (c:Case {id: $case_id})-[:HAS_NODE]->(src:LexNode)
             MATCH (src)-[r:LEADS_TO]->(tgt:LexNode)
-            RETURN r, src.id AS source_id, tgt.id AS target_id
+            RETURN r.edge_id AS edge_id, r.label AS edge_label,
+                   src.id AS source_id, tgt.id AS target_id
             """,
             case_id=case_id,
         ).data()
@@ -229,7 +256,7 @@ def add_node_to_case(
             """
             MATCH (src:LexNode {id: $source_id})
             MATCH (tgt:LexNode {id: $target_id})
-            CREATE (src)-[:LEADS_TO {id: $edge_id, label: $label}]->(tgt)
+            CREATE (src)-[:LEADS_TO {edge_id: $edge_id, label: $label}]->(tgt)
             """,
             source_id=edge.source,
             target_id=edge.target,

@@ -8,6 +8,7 @@ Endpoints:
 """
 
 import uuid
+import asyncio
 from fastapi import APIRouter, HTTPException
 from app.schemas import AnalyzeRequest, AnalyzeResponse, CaseItem, DecisionNode, Relationship
 from app.services import neo4j_client, ai_pipeline
@@ -42,9 +43,17 @@ async def analyze_case(case_id: str, body: AnalyzeRequest):
 
     # Analisar o prompt com IA usando o contexto do caso/grafo atual
     case_context = _build_case_context(case, body.parent_node_id)
+
+    # Recuperar contexto jurídico externo (RAG) antes de enviar à LLM
+    rag_context = await _retrieve_external_legal_context(body.prompt, case_context)
+
+    combined_context = case_context
+    if rag_context:
+        combined_context = f"{case_context}\n\nContexto recuperado (RAG):\n{rag_context}"
+
     new_node = await ai_pipeline.analyze_legal_prompt(
         body.prompt,
-        context=case_context,
+        context=combined_context,
     )
 
     # Determinar label da aresta (SIM/NÃO) com base no prompt
@@ -70,27 +79,48 @@ async def analyze_case(case_id: str, body: AnalyzeRequest):
 
 
 def _build_case_context(case: CaseItem, parent_node_id: str) -> str:
-    parent_node = next(
-        (node for node in case.nodes if node.id == parent_node_id),
-        None,
-    )
+    node_by_id = {node.id: node for node in case.nodes}
+    parent_node = node_by_id.get(parent_node_id)
     if parent_node is None:
         return f"Caso: {case.title}"
 
+    predecessor_map: dict[str, list[str]] = {}
+    for edge in case.edges:
+        predecessor_map.setdefault(edge.target, []).append(edge.source)
+
+    path_nodes: list[DecisionNode] = []
+    current_id = parent_node_id
+    visited: set[str] = set()
+    while current_id in predecessor_map and current_id not in visited:
+        sources = predecessor_map[current_id]
+        source_id = sources[0]
+        if source_id in visited:
+            break
+        source_node = node_by_id.get(source_id)
+        if source_node is None:
+            break
+        path_nodes.insert(0, source_node)
+        visited.add(current_id)
+        current_id = source_id
+
     lines = [
         f"Caso: {case.title}",
-        _format_node_context("Nó pai selecionado", parent_node),
+        "Contexto do caminho de decisão até o nó pai:",
     ]
 
-    child_ids = {
-        edge.target
-        for edge in case.edges
-        if edge.source == parent_node_id
-    }
-    children = [node for node in case.nodes if node.id in child_ids]
-    if children:
-        lines.append("Nós filhos já existentes:")
-        lines.extend(_format_node_context("-", child) for child in children[:5])
+    for node in path_nodes + [parent_node]:
+        prefix = "Nó pai selecionado" if node.id == parent_node_id else "Nó ancestral"
+        lines.append(_format_node_context(prefix, node))
+
+        child_ids = {
+            edge.target
+            for edge in case.edges
+            if edge.source == node.id
+        }
+        children = [node_by_id[nid] for nid in child_ids if nid in node_by_id]
+        if children:
+            lines.append("Nós filhos existentes:")
+            lines.extend(_format_node_context("-", child) for child in children[:3])
 
     return "\n".join(lines)
 
@@ -109,3 +139,28 @@ def _format_node_context(prefix: str, node: DecisionNode) -> str:
         lines.append("Referências: " + "; ".join(references))
 
     return "\n".join(lines)
+
+
+async def _retrieve_external_legal_context(prompt: str, node_history: str) -> str:
+    """
+    Mock RAG retriever: in production this should call an external legal search
+    (ex: Jusbrasil, LexML, Diarios oficiais). For now, return a simulated
+    jurisprudence ementa related to damages as plain text.
+    """
+    # Simulate asynchronous I/O/latency
+    await asyncio.sleep(0)
+
+    # Basic heuristic mock based on prompt keywords
+    lower = (prompt or "").lower()
+    if "danos" in lower or "indeniza" in lower:
+        return (
+            "Ementa (simulada): Responsabilidade civil por danos materiais e morais. "
+            "A jurisprudência aponta entendimento de que a prova do nexo causal e do dano é essencial; "
+            "a ausência de fundamentação documental pode afastar o dever de indenizar."
+        )
+
+    # Default mock context
+    return (
+        "Ementa (simulada): Questão processual genérica relacionada ao mérito. "
+        "Considere verificar dispositivos legais aplicáveis e precedentes vinculantes."
+    )

@@ -40,15 +40,16 @@ _local_pipeline = None
 
 
 SYSTEM_PROMPT = (
-    "Você é um assistente jurídico brasileiro. "
-    "Dado um texto jurídico e, quando existir, o contexto do grafo do caso, "
-    "retorne SOMENTE um objeto JSON válido "
-    "(sem markdown, sem explicações) com esta estrutura:\n"
-    '{"type":"decision"|"result","title":"<máx 30 chars>","description":"<2-4 frases>","references":[{"type":"law"|"jurisprudence"|"doctrine","title":"ex: Art. 927, CC","url":"<opcional>"}]}\n'
+    "Você é um Especialista em Direito Brasileiro e Jurimetria. "
+    "Responda estritamente com base no contexto jurídico fornecido e no grafo do caso existente. "
+    "Retorne SOMENTE um objeto JSON válido, sem explicações, sem markdown e sem texto adicional. "
+    "O JSON deve ter esta estrutura exata:\n"
+    '{"type":"decision"|"result","title":"<máx 30 chars>","description":"<2-4 frases>","references":[{"type":"law"|"jurisprudence"|"doctrine","title":"ex: Art. 927, CC","url":"<opcional>"}]}' 
     "type=result se indica sentença/extinção/procedência/improcedência final. "
     "type=decision se indica questão a decidir. "
-    "Use o contexto apenas como apoio e nao invente referencias. "
-    "references deve ter 1 a 3 itens. Retorne APENAS o JSON."
+    "Se a fundamentação exata não estiver disponível no contexto, informe que a fonte deve ser verificada ou que não há evidência suficiente. "
+    "Justifique suas conclusões com base no contexto injetado e no histórico de decisões do caso. "
+    "references deve ter 1 a 3 itens. Não inclua listas, bullets ou texto fora do JSON."
 )
 
 
@@ -144,6 +145,8 @@ async def _analyze_via_hf_api(
         "parameters": {
             "max_new_tokens": 512,
             "temperature": 0.2,
+            "top_p": 0.6,
+            "repetition_penalty": 1.05,
             "return_full_text": False,
         },
     }
@@ -163,10 +166,10 @@ async def _analyze_via_hf_api(
             raw_text = ""
 
         parsed = _extract_json(raw_text)
-        if parsed:
+        if parsed and _is_valid_node_payload(parsed):
             return _build_node(node_id, parsed)
 
-        print(" HF API não retornou JSON válido. Usando fallback.")
+        print(" HF API não retornou JSON válido ou não seguiu o schema esperado. Usando fallback.")
     except Exception as e:
         print(f" HF API falhou ({e}). Usando fallback.")
 
@@ -208,6 +211,8 @@ def _analyze_via_local_model(
             max_new_tokens=512,
             temperature=0.2,
             do_sample=True,
+            top_p=0.6,
+            repetition_penalty=1.05,
             return_full_text=False,
             truncation=True,
             pad_token_id=_local_pipeline.tokenizer.eos_token_id,
@@ -219,10 +224,10 @@ def _analyze_via_local_model(
             raw_text = raw_text[len(formatted):]
 
         parsed = _extract_json(raw_text)
-        if parsed:
+        if parsed and _is_valid_node_payload(parsed):
             return _build_node(node_id, parsed)
 
-        print("[WARN] Modelo local nao retornou JSON valido. Usando fallback.")
+        print("[WARN] Modelo local nao retornou JSON valido ou não seguiu o schema esperado. Usando fallback.")
     except Exception as e:
         print(f"[WARN] Erro na inferencia local ({e}). Usando fallback.")
 
@@ -234,16 +239,71 @@ def _analyze_via_local_model(
 
 
 def _extract_json(text: str) -> dict | None:
+    # Remove fenced code blocks and trim
     cleaned = re.sub(r"```(?:json)?|```", "", text, flags=re.IGNORECASE).strip()
-    start = cleaned.find("{")
-    end = cleaned.rfind("}")
-    if start == -1 or end == -1 or end <= start:
+
+    # Find a balanced JSON object by scanning for matching braces.
+    start_idx = cleaned.find("{")
+    if start_idx == -1:
         return None
 
-    try:
-        return json.loads(cleaned[start : end + 1])
-    except json.JSONDecodeError:
-        return None
+    depth = 0
+    in_string = False
+    escape = False
+    for i in range(start_idx, len(cleaned)):
+        ch = cleaned[i]
+        if ch == '"' and not escape:
+            in_string = not in_string
+        if ch == '\\' and not escape:
+            escape = True
+            continue
+        else:
+            escape = False
+
+        if in_string:
+            continue
+
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                candidate = cleaned[start_idx : i + 1]
+                try:
+                    return json.loads(candidate)
+                except json.JSONDecodeError:
+                    # continue searching for another possible JSON block
+                    start_idx = cleaned.find("{", start_idx + 1)
+                    if start_idx == -1:
+                        return None
+                    depth = 0
+    return None
+
+
+def _is_valid_node_payload(data: dict) -> bool:
+    if not isinstance(data, dict):
+        return False
+    if data.get("type") not in ("decision", "result"):
+        return False
+    if not isinstance(data.get("title"), str) or not data["title"].strip():
+        return False
+    if not isinstance(data.get("description"), str) or not data["description"].strip():
+        return False
+    # Allow empty references list (honest model may return no refs)
+    refs = data.get("references", [])
+    if not isinstance(refs, list):
+        return False
+    if len(refs) > 0:
+        for ref in refs:
+            if not isinstance(ref, dict):
+                return False
+            if ref.get("type") not in ("law", "jurisprudence", "doctrine"):
+                return False
+            if not isinstance(ref.get("title"), str) or not ref["title"].strip():
+                return False
+            if "url" in ref and ref.get("url") is not None and not isinstance(ref.get("url"), str):
+                return False
+    return True
 
 
 def _build_node(node_id: str, data: dict) -> DecisionNode:
