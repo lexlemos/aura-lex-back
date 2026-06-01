@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "c:\\dev\\aula-lex-back\\venv\\Scripts\\python.exe",
+    "python.analysis.extraPaths": [
+        "c:\\dev\\aula-lex-back"
+    ]
+}
