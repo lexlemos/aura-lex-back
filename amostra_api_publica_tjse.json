@@ -1,0 +1,1340 @@
+{
+  "metadata_extracao": {
+    "tribunal": "api_publica_tjse",
+    "data_extracao": "2026-12-07T22:01:44.048456",
+    "total_recebido": 15,
+    "total_validado": 13,
+    "total_erros": 2
+  },
+  "processos": [
+    {
+      "numeroProcesso": "00071907120268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260925120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:34.794000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 7,
+        "nome": "Procedimento Comum Cível"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 7770,
+          "nome": "Interpretação / Revisão de Contrato"
+        },
+        {
+          "codigo": 13390,
+          "nome": "Dano Moral / Material "
+        },
+        {
+          "codigo": 12416,
+          "nome": "Tutela de Urgência"
+        },
+        {
+          "codigo": 8843,
+          "nome": "Assistência Judiciária Gratuita"
+        },
+        {
+          "codigo": 7768,
+          "nome": "Rescisão do contrato e devolução do dinheiro"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-25T15:52:59.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-09-25T16:03:47.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-28T09:34:19.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-09-28T17:44:30.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-30T00:37:00.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-30T09:17:53.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 36,
+              "nome": "para julgamento"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-10-02T00:37:03.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-10-15T03:26:42.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 11383,
+          "nome": "Ato ordinatório",
+          "dataHora": "2026-09-28T09:34:44.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 463,
+          "nome": "Desistência",
+          "dataHora": "2026-09-30T14:55:00.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00071941120268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260925120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:34.796000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 12078,
+        "nome": "Cumprimento de Sentença contra a Fazenda Pública"
+      },
+      "orgaoJulgador": {
+        "codigo": 8598,
+        "nome": "2 ª VARA CÍVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 7761,
+          "nome": "Fornecimento de Água"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-25T16:57:24.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-28T09:22:41.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-28T09:22:49.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-10-06T00:35:29.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 14738,
+          "nome": "Retificação de Classe Processual",
+          "dataHora": "2026-10-13T13:43:49.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-10-15T00:36:10.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-10-02T15:18:52.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00072001820268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260926120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:34.799000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 7,
+        "nome": "Procedimento Comum Cível"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 9524,
+          "nome": "Indenização do Prejuízo"
+        },
+        {
+          "codigo": 6226,
+          "nome": "Inclusão Indevida em Cadastro de Inadimplentes"
+        },
+        {
+          "codigo": 7780,
+          "nome": "Indenização por Dano Material"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-26T13:52:44.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-28T09:38:15.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-09-29T11:04:38.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-30T00:37:00.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-10-21T08:42:08.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 6,
+              "nome": "para decisão"
+            }
+          ]
+        },
+        {
+          "codigo": 11383,
+          "nome": "Ato ordinatório",
+          "dataHora": "2026-09-28T09:38:41.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 792,
+          "nome": "Liminar",
+          "dataHora": "2026-10-21T14:38:16.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070027820268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.033000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 7,
+        "nome": "Procedimento Comum Cível"
+      },
+      "orgaoJulgador": {
+        "codigo": 8598,
+        "nome": "2 ª VARA CÍVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 7773,
+          "nome": "Financiamento de Produto"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T11:36:08.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-18T11:49:27.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-18T11:49:39.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-29T00:36:09.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-10-01T09:12:27.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 58,
+              "nome": "Petição inicial"
+            }
+          ]
+        },
+        {
+          "codigo": 15085,
+          "nome": "Emenda à Inicial",
+          "dataHora": "2026-09-25T18:26:15.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070070320268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.035000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 156,
+        "nome": "Cumprimento de sentença"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 10437,
+          "nome": "Direito de Imagem"
+        },
+        {
+          "codigo": 13537,
+          "nome": "Sucumbenciais "
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T14:13:32.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T09:23:30.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-23T00:36:55.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-09-24T11:57:08.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 58,
+              "nome": "Petição inicial"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-10-01T12:11:45.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-09-21T15:52:40.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070097020268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.035000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 156,
+        "nome": "Cumprimento de sentença"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 9160,
+          "nome": "Levantamento de Valor"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T14:39:28.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T09:39:51.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-23T00:36:55.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-09-21T15:52:40.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070105520268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.036000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 355,
+        "nome": "Carta Precatória Criminal"
+      },
+      "orgaoJulgador": {
+        "codigo": 8603,
+        "nome": "2 ª VARA CRIMINAL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 15034,
+          "nome": "Citação"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T14:46:32.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-21T08:07:12.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-21T18:44:49.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 78,
+              "nome": "Mandado"
+            }
+          ]
+        },
+        {
+          "codigo": 11383,
+          "nome": "Ato ordinatório",
+          "dataHora": "2026-09-21T08:05:16.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070122520268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.036000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 355,
+        "nome": "Carta Precatória Criminal"
+      },
+      "orgaoJulgador": {
+        "codigo": 8603,
+        "nome": "2 ª VARA CRIMINAL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 15035,
+          "nome": "Intimação"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T14:52:15.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-21T08:04:07.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 78,
+              "nome": "Mandado"
+            }
+          ]
+        },
+        {
+          "codigo": 581,
+          "nome": "Documento",
+          "dataHora": "2026-10-22T12:09:10.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070166220268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.037000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 7,
+        "nome": "Procedimento Comum Cível"
+      },
+      "orgaoJulgador": {
+        "codigo": 8598,
+        "nome": "2 ª VARA CÍVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 14925,
+          "nome": "Repetição do Indébito"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T16:59:32.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-21T08:13:31.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T08:13:42.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 12614,
+          "nome": "Remessa para o CEJUSC ou Centros de Conciliação/Mediação",
+          "dataHora": "2026-09-28T14:05:04.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-30T00:37:05.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 12624,
+          "nome": "Audiência do art. 334 CPC",
+          "dataHora": "2026-09-30T11:38:25.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 15,
+              "descricao": "situacao_da_audiencia",
+              "valor": 9,
+              "nome": "designada"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-10-02T00:37:10.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-10-02T00:37:10.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-10-07T14:04:58.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-10-22T09:35:48.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 787,
+          "nome": "Gratuidade da Justiça",
+          "dataHora": "2026-09-28T13:17:39.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 132,
+          "nome": "Recebimento",
+          "dataHora": "2026-09-28T14:05:04.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 11383,
+          "nome": "Ato ordinatório",
+          "dataHora": "2026-09-30T11:38:52.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 12287,
+          "nome": "Expedida/Certificada",
+          "dataHora": "2026-09-30T13:02:59.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 12288,
+          "nome": "Confirmada",
+          "dataHora": "2026-10-01T11:33:18.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070149220268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.037000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 12078,
+        "nome": "Cumprimento de Sentença contra a Fazenda Pública"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 9160,
+          "nome": "Levantamento de Valor"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T15:35:27.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T11:08:23.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-09-23T18:04:47.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 58,
+              "nome": "Petição inicial"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-23T18:31:18.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-24T00:37:00.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-09-22T14:01:00.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070174720268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.038000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 156,
+        "nome": "Cumprimento de sentença"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 11811,
+          "nome": "Práticas Abusivas"
+        },
+        {
+          "codigo": 10443,
+          "nome": "Direito de Imagem"
+        },
+        {
+          "codigo": 13537,
+          "nome": "Sucumbenciais "
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T17:20:56.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T09:33:11.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-23T00:36:55.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-10-02T17:10:40.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 85,
+          "nome": "Petição",
+          "dataHora": "2026-10-09T10:12:28.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 19,
+              "descricao": "tipo_de_peticao",
+              "valor": 57,
+              "nome": "Petição (outras)"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-10-22T14:45:04.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 36,
+              "nome": "para julgamento"
+            }
+          ]
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-09-21T15:52:56.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070191720268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.039000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 7,
+        "nome": "Procedimento Comum Cível"
+      },
+      "orgaoJulgador": {
+        "codigo": 8598,
+        "nome": "2 ª VARA CÍVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 11811,
+          "nome": "Práticas Abusivas"
+        },
+        {
+          "codigo": 6226,
+          "nome": "Inclusão Indevida em Cadastro de Inadimplentes"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T18:06:56.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-21T08:18:49.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 80,
+              "nome": "Outros documentos"
+            },
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 107,
+              "nome": "Certidão"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T08:18:57.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 60,
+          "nome": "Expedição de documento",
+          "dataHora": "2026-09-22T12:51:40.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 4,
+              "descricao": "tipo_de_documento",
+              "valor": 78,
+              "nome": "Mandado"
+            }
+          ]
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-09-21T16:55:15.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070200220268250053",
+      "tribunal": "TJSE",
+      "grau": "G1",
+      "dataAjuizamento": "20260918120000",
+      "dataHoraUltimaAtualizacao": "2026-10-23T11:32:35.039000Z",
+      "nivelSigilo": 0,
+      "classe": {
+        "codigo": 156,
+        "nome": "Cumprimento de sentença"
+      },
+      "orgaoJulgador": {
+        "codigo": 8577,
+        "nome": "1 ª VARA CIVEL DE SOCORRO",
+        "codigoMunicipioIBGE": 2804805
+      },
+      "assuntos": [
+        {
+          "codigo": 7780,
+          "nome": "Indenização por Dano Material"
+        }
+      ],
+      "movimentos": [
+        {
+          "codigo": 26,
+          "nome": "Distribuição",
+          "dataHora": "2026-09-18T18:47:34.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 2,
+              "descricao": "tipo_de_distribuicao_redistribuicao",
+              "valor": 4,
+              "nome": "dependência"
+            }
+          ]
+        },
+        {
+          "codigo": 51,
+          "nome": "Conclusão",
+          "dataHora": "2026-09-21T09:41:06.000Z",
+          "complementosTabelados": [
+            {
+              "codigo": 3,
+              "descricao": "tipo_de_conclusao",
+              "valor": 5,
+              "nome": "para despacho"
+            }
+          ]
+        },
+        {
+          "codigo": 1061,
+          "nome": "Disponibilização no Diário da Justiça Eletrônico",
+          "dataHora": "2026-09-23T00:36:55.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 11010,
+          "nome": "Mero expediente",
+          "dataHora": "2026-09-21T15:52:56.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 1051,
+          "nome": "Decurso de Prazo",
+          "dataHora": "2026-10-22T14:46:38.000Z",
+          "complementosTabelados": []
+        },
+        {
+          "codigo": 11383,
+          "nome": "Ato ordinatório",
+          "dataHora": "2026-10-22T14:47:34.000Z",
+          "complementosTabelados": []
+        }
+      ]
+    }
+  ],
+  "erros_esquema": [
+    {
+      "numeroProcesso": "00071993320268250053",
+      "erros": [
+        {
+          "type": "missing",
+          "loc": [
+            "movimentos",
+            15,
+            "nome"
+          ],
+          "msg": "Field required",
+          "input": {
+            "codigo": 15486,
+            "dataHora": "2026-09-26T22:09:44.000Z",
+            "complementosTabelados": [
+              {
+                "codigo": 32,
+                "descricao": "tipo_de_medida_protetiva_Lei_Maria_da_Penha",
+                "valor": 129,
+                "nome": "Proibição de aproximação da ofendida"
+              }
+            ],
+            "orgaoJulgador": {
+              "codigo": "8582",
+              "nome": "1ª Vara Criminal de Socorro"
+            }
+          },
+          "url": "https://errors.pydantic.dev/2.14/v/missing"
+        }
+      ]
+    },
+    {
+      "numeroProcesso": "00070088520268250053",
+      "erros": [
+        {
+          "type": "missing",
+          "loc": [
+            "movimentos",
+            6,
+            "nome"
+          ],
+          "msg": "Field required",
+          "input": {
+            "codigo": 15246,
+            "dataHora": "2026-09-25T06:13:33.000Z",
+            "orgaoJulgador": {
+              "codigo": "8577",
+              "nome": "1ª Vara Civel de Socorro"
+            }
+          },
+          "url": "https://errors.pydantic.dev/2.14/v/missing"
+        }
+      ]
+    }
+  ]
+}

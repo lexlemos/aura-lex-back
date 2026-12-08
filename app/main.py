@@ -1,8 +1,10 @@
-from fastapi import FastAPI
 from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
 
 # Variável global para armazenar o modelo na memória
 ml_models = {}
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -14,10 +16,9 @@ async def lifespan(app: FastAPI):
     print("Desligando servidor e limpando memória...")
     ml_models.clear()
 
-app = FastAPI(
-    title="Aura Lex AI Engine",
-    lifespan=lifespan
-)
+
+app = FastAPI(title="Aura Lex AI Engine", lifespan=lifespan)
+
 
 @app.get("/health")
 def health_check():
