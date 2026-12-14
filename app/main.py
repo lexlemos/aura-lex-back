@@ -1,10 +1,9 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
-from app.services import neo4j_client
-from app.services import ai_pipeline
-from app.routers import cases, analyze
+from fastapi import FastAPI
+
+# Variável global para armazenar o modelo na memória
+ml_models = {}
 
 
 @asynccontextmanager
@@ -17,26 +16,9 @@ async def lifespan(app: FastAPI):
     neo4j_client.disconnect()
 
 
-app = FastAPI(
-    title="Aura Lex AI Engine",
-    description="API de análise jurídica com grafos de decisão (Neo4j) e IA (HuggingFace).",
-    version="1.0.0",
-    lifespan=lifespan,
-)
 
-# ---------------------------------------------------------------------------
-# CORS — permite que o frontend Next.js (localhost:3000) acesse a API
-# ---------------------------------------------------------------------------
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app = FastAPI(title="Aura Lex AI Engine", lifespan=lifespan)
+
 
 # ---------------------------------------------------------------------------
 # Routers
@@ -50,4 +32,4 @@ app.include_router(analyze.router)
 # ---------------------------------------------------------------------------
 @app.get("/health", tags=["health"])
 def health_check():
-    return {"status": "ok", "message": "Aura Lex API rodando com sucesso"}
+    return {"status": "ok", "message": "API rodando com sucesso"}
